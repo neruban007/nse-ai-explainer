@@ -19,3 +19,6 @@ __pycache__/
 skills-lock.json
 *.pem
 *.key
+
+/node_modules/
+/dist/

@@ -1,0 +1,9 @@
+{
+  "name": "nse-ai-explainer",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix frontend install --include=dev",
+    "build": "npm --prefix frontend run build && node -e \"require('node:fs').cpSync('frontend/dist', 'dist', { recursive: true })\"",
+    "dev": "npm --prefix frontend run dev"
+  }
+}

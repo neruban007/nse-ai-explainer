@@ -41,7 +41,17 @@ Choose a model that accepts JSON output and `reasoning_effort=none`. Keep keys o
 
 ## Production and AWS Amplify Hosting
 
-Run `npm run build --prefix frontend` to create `frontend/dist`. The root `amplify.yml` builds the frontend from the repository root.
+Use these Amplify build settings when connecting the repository.
+
+| Setting | Value |
+| --- | --- |
+| Root directory | Repository root (leave the subdirectory blank) |
+| Install command | `npm install` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node.js | 22.12 or newer in the 22.x series |
+
+The root install script installs frontend dependencies including build tools. The build writes both `frontend/dist` and `dist`. Hosts that use `amplify.yml` build directly in `frontend` and publish `frontend/dist`.
 
 1. Host the Python API separately using `python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000` behind HTTPS. Configure the AI settings on the server if needed. Restrict requests and set usage limits before exposing a paid AI endpoint.
 2. Connect the repository's `main` branch to Amplify Hosting. Set `VITE_API_BASE_URL` to the HTTPS origin of the backend without `/api`, then build. If omitted, production requests use the frontend origin and require an API proxy.
