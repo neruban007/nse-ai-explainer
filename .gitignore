@@ -1,0 +1,21 @@
+# Environment files
+.env
+*.env
+backend/.env
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+.env.*
+!.env.example
+.aws/
+.agents/
+.codex/
+skills-lock.json
+*.pem
+*.key
